@@ -1,5 +1,16 @@
 # Pi-hole Elapsed Time Trigger
 
+> **Retired (2026-12-04).** This app's features moved into Home Assistant as "App limits":
+> per-group triggers (regex and adlist modes), time limits, the daily 03:00 reset, manual
+> resets, and block notifications. See `packages/dns_limits.yaml` and the Network > App limits
+> dashboard in the `ha-config-as-code` repo. HA drives Pi-hole through its v6 API, so nothing
+> runs on the Pi: the `pihole-trigger` and `trigger-web` services were not installed on the
+> replacement Pi-hole (Pi 4, 2026-12-04). This code is kept for reference.
+>
+> Adlist mode differs in HA: the list stays enabled with no groups while nothing is blocked,
+> so Pi-hole's weekly gravity update keeps its domains and no re-download is needed when it
+> is activated.
+
 A daemon for Pi-hole v6 that monitors DNS queries and automatically blocks specified domains for device groups after a configurable time limit. Perfect for implementing screen time limits on services like YouTube.
 
 ## How It Works
